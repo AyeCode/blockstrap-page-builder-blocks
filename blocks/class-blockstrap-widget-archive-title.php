@@ -248,11 +248,9 @@ class BlockStrap_Widget_Archive_Title extends WP_Super_Duper {
 	 * @return string
 	 */
 	public function output( $args = array(), $widget_args = array(), $content = '' ) {
-
 		if ( function_exists( 'geodir_is_geodir_page' ) && geodir_is_geodir_page() ) {
 			$title = GeoDir_SEO::set_meta();
 		} else {
-
 			// hide prefix
 			if ( ! empty( $args['prefix_hide'] ) ) {
 				add_filter( 'get_the_archive_title_prefix', '__return_false' );
@@ -267,6 +265,7 @@ class BlockStrap_Widget_Archive_Title extends WP_Super_Duper {
 		}
 
 		if ( $title ) {
+			$title        = blockstrap_pbb_neutralize_untrusted_content( $title );
 			$tag          = ! empty( $args['html_tag'] ) ? esc_attr( $args['html_tag'] ) : 'h1';
 			$allowed_tags = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'div', 'p' );
 			$tag          = in_array( $tag, $allowed_tags, true ) ? esc_attr( $tag ) : 'h2';
@@ -276,7 +275,6 @@ class BlockStrap_Widget_Archive_Title extends WP_Super_Duper {
 			$style        = $styles ? ' style="' . $styles . '"' : '';
 
 			$wrapper_attributes = $class . $style;
-
 		}
 
 		return $title ? sprintf(
@@ -285,7 +283,6 @@ class BlockStrap_Widget_Archive_Title extends WP_Super_Duper {
 			$wrapper_attributes,
 			$title
 		) : '';
-
 	}
 
 }

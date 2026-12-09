@@ -519,3 +519,38 @@ function blockstrap_pbb_esc_js_attrs( $content, $args = array() ) {
 
 	return $content;
 }
+
+/**
+ * Neutralize shortcodes and block delimiters in visitor supplied content (comments).
+ *
+ * The render_block filter runs do_shortcode() over every block's rendered HTML, which includes
+ * parent blocks (comment template, group, template part) that wrap visitor supplied text. Encoding
+ * the square brackets prevents that text from ever being executed as a shortcode while rendering
+ * identically in the browser. Block delimiter HTML comments are stripped so they can't be parsed
+ * as blocks.
+ *
+ * @param string $content The content.
+ *
+ * @return string
+ */
+function blockstrap_pbb_neutralize_untrusted_content( $content ) {
+	if ( ! is_string( $content ) || $content === '' ) {
+		return $content;
+	}
+
+	// Strip block delimiters.
+	if ( strpos( $content, '<!--' ) !== false ) {
+		$content = preg_replace( '/<!--\s*\/?wp:.*?-->/s', '', $content );
+	}
+
+	// Decimal bracket entities already present in the text would also be decoded by do_shortcode().
+	if ( strpos( $content, '&#' ) !== false ) {
+		$content = preg_replace( array( '/&#0*91;/', '/&#0*93;/' ), array( '&#x5B;', '&#x5D;' ), $content );
+	}
+
+	if ( strpos( $content, '[' ) !== false || strpos( $content, ']' ) !== false ) {
+		$content = str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), $content );
+	}
+
+	return $content;
+}

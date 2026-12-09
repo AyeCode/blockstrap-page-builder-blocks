@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BlockStrap Page Builder Blocks 0.1.66\n"
+"Project-Id-Version: BlockStrap Page Builder Blocks 0.1.67\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 16:06+0530\n"
-"PO-Revision-Date: 2026-11-20 16:06+0530\n"
+"POT-Creation-Date: 2026-12-10 01:25+0530\n"
+"PO-Revision-Date: 2026-12-10 01:25+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -772,7 +772,7 @@ msgstr ""
 msgid "Category: or Tag: etc.."
 msgstr ""
 
-#: blocks/class-blockstrap-widget-archive-title.php:265
+#: blocks/class-blockstrap-widget-archive-title.php:263
 #: blocks/class-blockstrap-widget-search.php:120
 #: blocks/class-blockstrap-widget-search.php:352 classes/functions.php:201
 msgid "Search"
