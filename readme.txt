@@ -188,6 +188,7 @@ Automatic updates should work seamlessly. To avoid unforeseen problems, we alway
 
 = 0.1.67 - 2026-12-09 =
 * Update AUI 0.2.61 and AyeCode Connect Helper 1.0.6 - UPDATED
+* Breadcrumb link title could be parsed as shortcodes, allowing stored XSS - FIXED/SECURITY
 
 = 0.1.66 - 2026-11-20 =
 * Fixed stored XSS via comment content being re-parsed as shortcodes/blocks - CHANGED/SECURITY

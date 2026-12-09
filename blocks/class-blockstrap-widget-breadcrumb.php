@@ -246,7 +246,7 @@ class BlockStrap_Widget_Breadcrumb extends WP_Super_Duper {
 				++$i;
 
 				$link    = $i < $total && $crumb['link'] ? $crumb['link'] : '';
-				$name    = $crumb['name'] ? $crumb['name'] : '';
+				$name    = $crumb['name'] ? blockstrap_pbb_neutralize_untrusted_content( $crumb['name'] ) : '';
 				$output .= ! $link ? '<li class="breadcrumb-item active ' . esc_attr( $item_class ) . '" aria-current="page">' : '<li class="breadcrumb-item ' . esc_attr( $item_class ) . '">';
 				$output .= $link ? '<a href="' . esc_url_raw( $link ) . '">' : '';
 				$output .= $icon . esc_attr( $name );

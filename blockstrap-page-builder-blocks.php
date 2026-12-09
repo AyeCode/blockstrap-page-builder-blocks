@@ -65,10 +65,10 @@ final class BlockStrap {
 		add_filter( 'render_block', [ $this, 'force_render_blocks_on_templates' ], 100000, 2 );
 
 		// Prevent visitor supplied comment data from being parsed as shortcodes/blocks by the render_block filter above.
-		add_filter( 'comment_text', [ $this, 'neutralize_untrusted_content' ], PHP_INT_MAX );
-		add_filter( 'get_comment_excerpt', [ $this, 'neutralize_untrusted_content' ], PHP_INT_MAX );
-		add_filter( 'get_comment_author', [ $this, 'neutralize_untrusted_content' ], PHP_INT_MAX );
-		add_filter( 'get_comment_author_url', [ $this, 'neutralize_untrusted_content' ], PHP_INT_MAX );
+		add_filter( 'comment_text', 'blockstrap_pbb_neutralize_untrusted_content', PHP_INT_MAX );
+		add_filter( 'get_comment_excerpt', 'blockstrap_pbb_neutralize_untrusted_content', PHP_INT_MAX );
+		add_filter( 'get_comment_author', 'blockstrap_pbb_neutralize_untrusted_content', PHP_INT_MAX );
+		add_filter( 'get_comment_author_url', 'blockstrap_pbb_neutralize_untrusted_content', PHP_INT_MAX );
 		add_filter( 'ayecode-ui-settings', [ $this, 'aui_settings_overwrite' ], 10, 3 );
 		add_filter( 'ayecode-ui-default-settings', [ $this, 'aui_default_settings_overwrite' ], 10, 2 );
 	}
@@ -146,37 +146,6 @@ final class BlockStrap {
 				'core/latest-comments',
 			)
 		);
-	}
-
-	/**
-	 * Neutralize shortcodes and block delimiters in visitor supplied content (comments).
-	 *
-	 * The render_block filter runs do_shortcode() over every block's rendered HTML, which includes
-	 * parent blocks (comment template, group, template part) that wrap visitor supplied text. Encoding
-	 * the square brackets prevents that text from ever being executed as a shortcode while rendering
-	 * identically in the browser. Block delimiter HTML comments are stripped so they can't be parsed
-	 * as blocks.
-	 *
-	 * @param string $content The content.
-	 *
-	 * @return string
-	 */
-	public function neutralize_untrusted_content( $content ) {
-		if ( ! is_string( $content ) || $content === '' ) {
-			return $content;
-		}
-
-		// Strip block delimiters.
-		if ( strpos( $content, '<!--' ) !== false ) {
-			$content = preg_replace( '/<!--\s*\/?wp:.*?-->/s', '', $content );
-		}
-
-		// Encode square brackets so shortcodes can't be executed.
-		if ( strpos( $content, '[' ) !== false || strpos( $content, ']' ) !== false ) {
-			$content = str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), $content );
-		}
-
-		return $content;
 	}
 
 	/**
