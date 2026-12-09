@@ -3,7 +3,7 @@
         'name' => 'ayecode/blockstrap-page-builder-blocks',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '23de28edf7d0e4a1bbf5df4cb8bd50bb74698498',
+        'reference' => 'ecad08036db21a7563ca78093650dfad35aef5f1',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'ayecode/ayecode-connect-helper' => array(
-            'pretty_version' => '1.0.5',
-            'version' => '1.0.5.0',
-            'reference' => 'e778b5e3a3b8e7550ef8e82ed45550b593af683d',
+            'pretty_version' => '1.0.6',
+            'version' => '1.0.6.0',
+            'reference' => 'ecab55bf4fd0acb5dfc31e33fd12f03674a096f3',
             'type' => 'library',
             'install_path' => __DIR__ . '/../ayecode/ayecode-connect-helper',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'ayecode/blockstrap-page-builder-blocks' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '23de28edf7d0e4a1bbf5df4cb8bd50bb74698498',
+            'reference' => 'ecad08036db21a7563ca78093650dfad35aef5f1',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
