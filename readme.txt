@@ -186,6 +186,9 @@ Automatic updates should work seamlessly. To avoid unforeseen problems, we alway
 
 == Changelog ==
 
+= 0.1.67 - TBD =
+* Update AUI 0.2.61 - UPDATED
+
 = 0.1.66 - 2026-11-20 =
 * Fixed stored XSS via comment content being re-parsed as shortcodes/blocks - CHANGED/SECURITY
 
