@@ -554,3 +554,19 @@ function blockstrap_pbb_neutralize_untrusted_content( $content ) {
 
 	return $content;
 }
+
+/**
+ * Sign the contact form settings, so the recipient and subject can't be changed by the visitor.
+ *
+ * The version prefix invalidates every signature issued before 0.1.68, as those could be obtained by
+ * visitors for settings of their choice. Increase it to invalidate all existing signatures again.
+ *
+ * @since 0.1.68
+ *
+ * @param array $settings The contact form settings.
+ *
+ * @return string
+ */
+function blockstrap_pbb_contact_settings_hash( $settings ) {
+	return wp_hash( 'blockstrap_pbb_contact|v2|' . wp_json_encode( $settings ) );
+}

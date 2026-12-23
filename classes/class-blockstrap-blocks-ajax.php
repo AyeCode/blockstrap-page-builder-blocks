@@ -117,7 +117,7 @@ Submitted from: %%submitted_from_url%%
 		$email     = '';
 		$bcc_email = '';
 
-		if ( ! empty( $_POST['settings'] ) && ! empty( $_POST['settingsNonce'] ) && wp_hash( wp_json_encode( $_POST['settings'] ) ) === $_POST['settingsNonce'] ) {
+		if ( ! empty( $_POST['settings'] ) && ! empty( $_POST['settingsNonce'] ) && is_string( $_POST['settingsNonce'] ) && hash_equals( blockstrap_pbb_contact_settings_hash( $_POST['settings'] ), $_POST['settingsNonce'] ) ) {
 			$to                = isset( $_POST['settings'][0] ) ? esc_attr( $_POST['settings'][0] ) : '';
 			$bcc               = isset( $_POST['settings'][1] ) ? esc_attr( $_POST['settings'][1] ) : '';
 			$subject           = ! empty( $_POST['settings'][2] ) ? esc_attr( $_POST['settings'][2] ) : $subject;

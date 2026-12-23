@@ -69,6 +69,10 @@ final class BlockStrap {
 		add_filter( 'get_comment_excerpt', 'blockstrap_pbb_neutralize_untrusted_content', PHP_INT_MAX );
 		add_filter( 'get_comment_author', 'blockstrap_pbb_neutralize_untrusted_content', PHP_INT_MAX );
 		add_filter( 'get_comment_author_url', 'blockstrap_pbb_neutralize_untrusted_content', PHP_INT_MAX );
+
+		// The search term is visitor supplied too, core blocks such as core/query-title print it.
+		add_filter( 'get_search_query', [ $this, 'neutralize_search_query' ], PHP_INT_MAX - 10 );
+		add_filter( 'render_block_core/search', [ $this, 'fix_search_block_value' ] );
 		add_filter( 'ayecode-ui-settings', [ $this, 'aui_settings_overwrite' ], 10, 3 );
 		add_filter( 'ayecode-ui-default-settings', [ $this, 'aui_default_settings_overwrite' ], 10, 2 );
 	}
@@ -130,6 +134,40 @@ final class BlockStrap {
 		$block_content = str_replace('[/bs_', '[bs_', $block_content);
 
 		return strip_shortcodes(do_shortcode($block_content));
+	}
+
+	/**
+	 * Prevent the search term from being parsed as shortcodes by the render_block filter.
+	 *
+	 * @sine 0.1.68
+	 *
+	 * @param string $search The search term.
+	 *
+	 * @return string
+	 */
+	public function neutralize_search_query( $search ) {
+		// Leave the term untouched while a query is being built (GeoDirectory builds its search SQL from it).
+		if ( doing_action( 'pre_get_posts' ) ) {
+			return $search;
+		}
+
+		return blockstrap_pbb_neutralize_untrusted_content( $search );
+	}
+
+	/**
+	 * Show square brackets correctly in the core search block input.
+	 *
+	 * The block escapes the already encoded brackets a second time, which would show the entity to the
+	 * visitor. The result is still entity encoded, so it can't be executed as a shortcode.
+	 *
+	 * @sine 0.1.68
+	 *
+	 * @param string $block_content The HTML content of the block.
+	 *
+	 * @return string
+	 */
+	public function fix_search_block_value( $block_content ) {
+		return str_replace( array( '&amp;#x5B;', '&amp;#x5D;' ), array( '&#x5B;', '&#x5D;' ), $block_content );
 	}
 
 	/**

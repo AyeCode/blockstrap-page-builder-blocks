@@ -188,6 +188,8 @@ Automatic updates should work seamlessly. To avoid unforeseen problems, we alway
 
 = 0.1.68 - TBD =
 * Unauthenticated shortcode execution via search text and share buttons - FIXED/SECURITY
+* Unauthenticated shortcode execution via search term printed by WordPress core blocks - FIXED/SECURITY
+* Contact form signatures issued by previous versions are no longer accepted - CHANGED/SECURITY
 
 = 0.1.67 - 2026-12-09 =
 * Update AUI 0.2.61 and AyeCode Connect Helper 1.0.6 - UPDATED

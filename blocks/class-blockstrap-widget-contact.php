@@ -723,7 +723,7 @@ class BlockStrap_Widget_Contact extends WP_Super_Duper {
 
 		$form_html .= '<form
 		data-settings=\'' . wp_json_encode( $settings ) . '\'
-		data-settings-nonce=\'' . wp_hash( wp_json_encode( $settings ) ) . '\'
+		data-settings-nonce=\'' . blockstrap_pbb_contact_settings_hash( $settings ) . '\'
 		data-sent="' . esc_attr( blockstrap_pbb_esc_js_attrs( $sent_message ) ) . '"
 		class="' . esc_attr( $wrap_class ) . esc_attr( $recaptcha_class ) . esc_attr( $form_hz_class ) . '" ' . $style . '
 		onsubmit="bpbb_send_contact_form(this);return false;">';
