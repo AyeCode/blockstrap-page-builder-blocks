@@ -187,7 +187,7 @@ Automatic updates should work seamlessly. To avoid unforeseen problems, we alway
 == Changelog ==
 
 = 0.1.68 - TBD =
-* Unauthenticated shortcode execution via redirect_to on share buttons - FIXED/SECURITY
+* Unauthenticated shortcode execution via search text and share buttons - FIXED/SECURITY
 
 = 0.1.67 - 2026-12-09 =
 * Update AUI 0.2.61 and AyeCode Connect Helper 1.0.6 - UPDATED

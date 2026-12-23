@@ -409,7 +409,7 @@ class BlockStrap_Widget_Search extends WP_Super_Duper {
 				'name'              => 's',
 				'type'              => 'text',
 				'placeholder'       => esc_html( $args['placeholder'] ),
-				'value'             => get_search_query(),
+				'value'             => blockstrap_pbb_neutralize_untrusted_content( get_search_query() ),
 				'size'              => $size,
 				'input_group_right' => $button,
 				'no_wrap'           => true,
