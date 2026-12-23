@@ -139,7 +139,7 @@ final class BlockStrap {
 	/**
 	 * Prevent the search term from being parsed as shortcodes by the render_block filter.
 	 *
-	 * @sine 0.1.68
+	 * @since 0.1.68
 	 *
 	 * @param string $search The search term.
 	 *
@@ -160,7 +160,7 @@ final class BlockStrap {
 	 * The block escapes the already encoded brackets a second time, which would show the entity to the
 	 * visitor. The result is still entity encoded, so it can't be executed as a shortcode.
 	 *
-	 * @sine 0.1.68
+	 * @since 0.1.68
 	 *
 	 * @param string $block_content The HTML content of the block.
 	 *

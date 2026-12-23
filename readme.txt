@@ -190,6 +190,7 @@ Automatic updates should work seamlessly. To avoid unforeseen problems, we alway
 * Unauthenticated shortcode execution via search text and share buttons - FIXED/SECURITY
 * Unauthenticated shortcode execution via search term printed by WordPress core blocks - FIXED/SECURITY
 * Contact form signatures issued by previous versions are no longer accepted - CHANGED/SECURITY
+* Contact form not sending when the email name contains quotes, ampersands or other special characters - FIXED
 
 = 0.1.67 - 2026-12-09 =
 * Update AUI 0.2.61 and AyeCode Connect Helper 1.0.6 - UPDATED

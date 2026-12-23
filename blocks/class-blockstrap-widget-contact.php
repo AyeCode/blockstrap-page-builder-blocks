@@ -721,8 +721,9 @@ class BlockStrap_Widget_Contact extends WP_Super_Duper {
 		$form_hz_class     = ! $is_lightbox && $is_horizontal ? ' row' : '';
 		$form_hz_btn_class = ! $is_lightbox && $is_horizontal ? ' col-auto' : '';
 
+		// Not esc_attr(), it leaves existing entities as is so the browser would decode them and the signature would not match.
 		$form_html .= '<form
-		data-settings=\'' . wp_json_encode( $settings ) . '\'
+		data-settings=\'' . htmlspecialchars( wp_json_encode( $settings ), ENT_QUOTES, 'UTF-8' ) . '\'
 		data-settings-nonce=\'' . blockstrap_pbb_contact_settings_hash( $settings ) . '\'
 		data-sent="' . esc_attr( blockstrap_pbb_esc_js_attrs( $sent_message ) ) . '"
 		class="' . esc_attr( $wrap_class ) . esc_attr( $recaptcha_class ) . esc_attr( $form_hz_class ) . '" ' . $style . '
