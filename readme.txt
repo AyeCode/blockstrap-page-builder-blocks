@@ -4,7 +4,7 @@ Donate link: https://ayecode.io
 Tags: page builder, bootstrap, blocks, builder, design
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.1.67
+Stable tag: 0.1.68
 Requires PHP: 7.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -186,8 +186,11 @@ Automatic updates should work seamlessly. To avoid unforeseen problems, we alway
 
 == Changelog ==
 
-= 0.1.68 - TBD =
+= 0.1.68 - 2026-12-23 =
 * Unauthenticated shortcode execution via search text and share buttons - FIXED/SECURITY
+* Unauthenticated shortcode execution via search term printed by WordPress core blocks - FIXED/SECURITY
+* Contact form signatures issued by previous versions are no longer accepted - CHANGED/SECURITY
+* Contact form not sending when the email name contains quotes, ampersands or other special characters - FIXED
 
 = 0.1.67 - 2026-12-09 =
 * Update AUI 0.2.61 and AyeCode Connect Helper 1.0.6 - UPDATED

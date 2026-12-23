@@ -117,13 +117,16 @@ Submitted from: %%submitted_from_url%%
 		$email     = '';
 		$bcc_email = '';
 
-		if ( ! empty( $_POST['settings'] ) && ! empty( $_POST['settingsNonce'] ) && wp_hash( wp_json_encode( $_POST['settings'] ) ) === $_POST['settingsNonce'] ) {
-			$to                = isset( $_POST['settings'][0] ) ? esc_attr( $_POST['settings'][0] ) : '';
-			$bcc               = isset( $_POST['settings'][1] ) ? esc_attr( $_POST['settings'][1] ) : '';
-			$subject           = ! empty( $_POST['settings'][2] ) ? esc_attr( $_POST['settings'][2] ) : $subject;
-			$post_id           = absint( $_POST['settings'][3] );
-			$recaptcha_enabled = esc_attr( $_POST['settings'][4] );
-			$newsletter        = isset( $_POST['settings'][5] ) ? esc_attr( $_POST['settings'][5] ) : '';
+		// WordPress adds slashes to the posted values, remove them so they match the signed values.
+		$settings = ! empty( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array();
+
+		if ( ! empty( $settings ) && ! empty( $_POST['settingsNonce'] ) && is_string( $_POST['settingsNonce'] ) && hash_equals( blockstrap_pbb_contact_settings_hash( $settings ), $_POST['settingsNonce'] ) ) {
+			$to                = isset( $settings[0] ) ? esc_attr( $settings[0] ) : '';
+			$bcc               = isset( $settings[1] ) ? esc_attr( $settings[1] ) : '';
+			$subject           = ! empty( $settings[2] ) ? wp_specialchars_decode( $settings[2], ENT_QUOTES ) : $subject;
+			$post_id           = absint( $settings[3] );
+			$recaptcha_enabled = esc_attr( $settings[4] );
+			$newsletter        = isset( $settings[5] ) ? esc_attr( $settings[5] ) : '';
 
 
 			if ( $recaptcha_enabled && empty( $data[$recaptcha_enabled] ) ) {
