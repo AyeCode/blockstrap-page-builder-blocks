@@ -11,7 +11,7 @@
  * Plugin Name: BlockStrap Page Builder Blocks
  * Plugin URI: https://ayecode.io/
  * Description: BlockStrap - A FSE page builder for WordPress
- * Version: 0.1.67
+ * Version: 0.1.68
  * Author: AyeCode Ltd
  * Author URI: https://ayecode.io
  * Text Domain: blockstrap-page-builder-blocks
@@ -21,7 +21,7 @@
  */
 
 
-define( 'BLOCKSTRAP_BLOCKS_VERSION', '0.1.67' );
+define( 'BLOCKSTRAP_BLOCKS_VERSION', '0.1.68' );
 
 /**
  * The BlockStrap Class
