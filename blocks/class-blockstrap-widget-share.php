@@ -554,7 +554,7 @@ class BlockStrap_Widget_Share extends WP_Super_Duper {
 		$output = '';
 
 		global $wp;
-		$current_url = $this->get_current_page_url();
+		$current_url = str_replace( array( '[', ']' ), array( '%5B', '%5D' ), $this->get_current_page_url() );
 
 		$twitter_icon_class = 'fab fa-twitter';
 
